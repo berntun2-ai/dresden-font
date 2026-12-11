@@ -10,15 +10,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Скачиваем файлы репозитория
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Устанавливаем Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
       - name: Устанавливаем шрифтовые утилиты
         run: |
+          pip install --upgrade pip
           pip install glyphsLib fontmake skia-pathops fonttools
 
       - name: Генерируем начертания и собираем шрифты
@@ -31,7 +32,7 @@ jobs:
           cp Dresden-Family.glyphs dist/
 
       - name: Упаковываем результат в архив
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: Dresden-Font-Family
           path: dist/

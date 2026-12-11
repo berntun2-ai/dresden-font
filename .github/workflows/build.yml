@@ -30,4 +30,4 @@ jobs:
           name: Dresden-Official-Build
           path: |
             fonts/
-            out_report/
+            out_report/ 

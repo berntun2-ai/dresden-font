@@ -1,1 +1,6 @@
-
+sources:
+  - Dresden_Family.glyphs
+familyName: Dresden
+buildOTF: true
+buildTTF: true
+buildWebfont: true

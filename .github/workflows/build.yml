@@ -1,1 +1,33 @@
+name: Google Fonts Builder
 
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Ставим официальный пакет Google Fonts
+        run: pip install gftools fontbakery
+
+      - name: Исправляем формат версии и собираем шрифты
+        run: |
+          sed -i 's/\.formatVersion = 4;/\.formatVersion = 3;/g' Dresden_Family.glyphs
+          gftools builder config.yaml
+          mkdir -p out_report
+          fontbakery check-universal fonts/ttf/*.ttf --html out_report/report.html || true
+
+      - name: Выгружаем готовые шрифты и отчет
+        uses: actions/upload-artifact@v5
+        with:
+          name: Dresden-Official-Build
+          path: |
+            fonts/
+            out_report/

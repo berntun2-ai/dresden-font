@@ -1,18 +1,18 @@
 import copy
 import glob
+import os
 import glyphsLib
 import pathops
 
-# Автоматически находим загруженный .glyphs файл в репозитории
 glyphs_files = [f for f in glob.glob("*.glyphs") if f != "Dresden-Family.glyphs"]
 if not glyphs_files:
+    print("Файлы в папке:", os.listdir("."))
     raise FileNotFoundError("В репозитории не найден исходный .glyphs файл!")
 
 SOURCE_FILE = glyphs_files[0]
 OUTPUT_FILE = "Dresden-Family.glyphs"
 print(f"Найден исходный файл: {SOURCE_FILE}")
 
-# Приводим .formatVersion = 4 к 3 для совместимости с glyphsLib, если нужно
 with open(SOURCE_FILE, "r", encoding="utf-8") as f:
     content = f.read()
 if ".formatVersion = 4;" in content:

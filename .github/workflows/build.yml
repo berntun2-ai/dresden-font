@@ -26,10 +26,10 @@ jobs:
         run: |
           python build.py
           mkdir -p dist/otf dist/ttf dist/variable
-          fontmake -g Dresden-Family.glyphs -i -o otf --output-dir dist/otf
-          fontmake -g Dresden-Family.glyphs -i -o ttf --output-dir dist/ttf
-          fontmake -g Dresden-Family.glyphs -o variable --output-path dist/variable/Dresden-VF.ttf
-          cp Dresden-Family.glyphs dist/
+          fontmake -g Dresden-Family-Out.glyphs -i -o otf --output-dir dist/otf
+          fontmake -g Dresden-Family-Out.glyphs -i -o ttf --output-dir dist/ttf
+          fontmake -g Dresden-Family-Out.glyphs -o variable --output-path dist/variable/Dresden-VF.ttf
+          cp Dresden-Family-Out.glyphs dist/
 
       - name: Упаковываем результат в архив
         uses: actions/upload-artifact@v5

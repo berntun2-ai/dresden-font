@@ -4,13 +4,13 @@ import os
 import glyphsLib
 import pathops
 
-glyphs_files = [f for f in glob.glob("*.glyphs") if f != "Dresden-Family.glyphs"]
+glyphs_files = [f for f in glob.glob("*.glyphs") if f != "Dresden-Family-Out.glyphs"]
 if not glyphs_files:
     print("Файлы в папке:", os.listdir("."))
     raise FileNotFoundError("В репозитории не найден исходный .glyphs файл!")
 
 SOURCE_FILE = glyphs_files[0]
-OUTPUT_FILE = "Dresden-Family.glyphs"
+OUTPUT_FILE = "Dresden-Family-Out.glyphs"
 print(f"Найден исходный файл: {SOURCE_FILE}")
 
 with open(SOURCE_FILE, "r", encoding="utf-8") as f:
@@ -111,10 +111,15 @@ base_master = font.masters[0]
 base_master.name = "Regular"
 base_master.axesValues = [400, 100]
 
-font.axes = [
-    glyphsLib.classes.GSAxis(name="Weight", axisTag="wght"),
-    glyphsLib.classes.GSAxis(name="Width", axisTag="wdth"),
-]
+ax_wght = glyphsLib.classes.GSAxis()
+ax_wght.name = "Weight"
+ax_wght.axisTag = "wght"
+
+ax_wdth = glyphsLib.classes.GSAxis()
+ax_wdth.name = "Width"
+ax_wdth.axisTag = "wdth"
+
+font.axes = [ax_wght, ax_wdth]
 
 configs = [
     ("Light", 300, 100, 1.0, -14.0),
